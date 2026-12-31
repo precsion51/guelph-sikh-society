@@ -47,6 +47,9 @@
     langBtns.forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.langBtn === currentLang));
     });
+    document.querySelectorAll('option[data-pa]').forEach(function (o) {
+      o.textContent = currentLang === 'pa' ? o.dataset.pa : o.dataset.en;
+    });
     try { localStorage.setItem('gss-lang', currentLang); } catch (e) {}
     document.dispatchEvent(new CustomEvent('gss:lang', { detail: currentLang }));
   }
@@ -87,6 +90,7 @@
       var b = e.target.closest('button[data-season]');
       if (b) renderSeason(b.dataset.season);
     });
+    label.textContent = seasonNames[seasonNow][currentLang] || seasonNames[seasonNow].en;
     document.addEventListener('gss:lang', function () {
       label.textContent = seasonNames[seasonNow][currentLang] || seasonNames[seasonNow].en;
     });
@@ -96,10 +100,20 @@
   var pop = document.getElementById('pop');
   if (pop) {
     var popImg = document.getElementById('popImg');
+    var popImg2 = document.getElementById('popImg2');
     var popCap = document.getElementById('popCap');
+    var popPrev = document.getElementById('popPrev');
+    var popNext = document.getElementById('popNext');
     var items = Array.prototype.slice.call(document.querySelectorAll('img[data-zoom]'));
     var cur = -1;
     var closing = false;
+    var sliding = false;
+
+    // one photo on the page: no arrows to nowhere
+    if (items.length < 2) {
+      popPrev.hidden = true;
+      popNext.hidden = true;
+    }
 
     // make standalone zoom images keyboard-reachable
     items.forEach(function (img, i) {
@@ -145,12 +159,12 @@
       return 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
     }
 
-    function layout(img) {
+    function setBox(el, img) {
       var t = sizeFor(img);
-      popImg.style.left = t.left + 'px';
-      popImg.style.top = t.top + 'px';
-      popImg.style.width = t.w + 'px';
-      popImg.style.height = t.h + 'px';
+      el.style.left = t.left + 'px';
+      el.style.top = t.top + 'px';
+      el.style.width = t.w + 'px';
+      el.style.height = t.h + 'px';
       return t;
     }
 
@@ -176,6 +190,7 @@
       cur = idx;
       var img = items[idx];
       warm(img);
+      popImg2.hidden = true;
       popImg.src = fullSrc(img);
       popImg.alt = img.alt;
       popCap.textContent = captionFor(img);
@@ -184,7 +199,7 @@
 
       popImg.style.transition = 'none';
       popImg.style.opacity = '1';
-      var t = layout(img);
+      var t = setBox(popImg, img);
       popImg.style.transform = fromRect(img, t);
       popImg.style.borderRadius = '18px';
       popImg.getBoundingClientRect(); // flush the starting position
@@ -205,6 +220,7 @@
       closing = true;
       var img = items[cur];
       var t = sizeFor(img);
+      popImg2.hidden = true;
       popImg.style.transition = 'transform .5s cubic-bezier(.2,.7,.2,1), border-radius .5s cubic-bezier(.2,.7,.2,1)';
       popImg.style.transform = fromRect(img, t);
       popImg.style.borderRadius = '18px';
@@ -217,25 +233,53 @@
       }, 520);
     }
 
+    // slide: the old photo leaves on one side, the next one comes in from the other
     function step(d) {
-      if (pop.hidden) return;
-      cur = (cur + d + items.length) % items.length;
-      var img = items[cur];
-      popImg.style.transition = 'opacity .16s ease';
-      popImg.style.opacity = '0';
+      if (pop.hidden || items.length < 2 || sliding) return;
+      sliding = true;
+      var nextIdx = (cur + d + items.length) % items.length;
+      var nextImg = items[nextIdx];
+      var w = window.innerWidth;
+      var outX = (d > 0 ? -w : w) + 'px';
+      var inX = (d > 0 ? w : -w) + 'px';
+
+      warm(nextImg);
+      popImg2.src = fullSrc(nextImg);
+      popImg2.alt = nextImg.alt;
+      setBox(popImg2, nextImg);
+      popImg2.style.transition = 'none';
+      popImg2.style.opacity = '1';
+      popImg2.style.transform = 'translateX(' + inX + ')';
+      popImg2.hidden = false;
+      popImg2.getBoundingClientRect(); // flush the start position
+
+      popImg.style.transition = 'transform .42s cubic-bezier(.22,.7,.2,1), opacity .42s ease';
+      popImg2.style.transition = 'transform .42s cubic-bezier(.22,.7,.2,1)';
+
+      requestAnimationFrame(function () {
+        popImg.style.transform = 'translateX(' + outX + ')';
+        popImg.style.opacity = '0';
+        popImg2.style.transform = 'none';
+      });
+      popCap.textContent = captionFor(nextImg);
+
       setTimeout(function () {
-        popImg.src = fullSrc(img);
-        popImg.alt = img.alt;
-        popCap.textContent = captionFor(img);
-        layout(img);
-        popImg.style.transition = 'opacity .22s ease';
+        cur = nextIdx;
+        popImg.src = popImg2.src;
+        popImg.alt = popImg2.alt;
+        setBox(popImg, nextImg);
+        popImg.style.transition = 'none';
+        popImg.style.transform = 'none';
         popImg.style.opacity = '1';
-      }, 170);
+        popImg2.hidden = true;
+        popImg2.style.transform = 'none';
+        sliding = false;
+      }, 430);
     }
 
     document.getElementById('popClose').addEventListener('click', close);
-    document.getElementById('popPrev').addEventListener('click', function () { step(-1); });
-    document.getElementById('popNext').addEventListener('click', function () { step(1); });
+    popPrev.addEventListener('click', function () { step(-1); });
+    popNext.addEventListener('click', function () { step(1); });
     popImg.addEventListener('click', close);
     pop.querySelector('.pop-backdrop').addEventListener('click', close);
     document.addEventListener('keydown', function (e) {
@@ -249,8 +293,7 @@
     });
     window.addEventListener('resize', function () {
       if (pop.hidden) return;
-      var img = items[cur];
-      layout(img);
+      setBox(popImg, items[cur]);
       popImg.style.transform = 'none';
     });
   }
