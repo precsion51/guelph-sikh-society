@@ -37,6 +37,26 @@
     });
   }
 
+  // ---------------------------------------------------------------- language (English / ਪੰਜਾਬੀ)
+  var langBtns = Array.prototype.slice.call(document.querySelectorAll('[data-lang-btn]'));
+  var currentLang = 'en';
+  function setLang(l) {
+    currentLang = (l === 'pa') ? 'pa' : 'en';
+    document.documentElement.setAttribute('data-lang', currentLang);
+    document.documentElement.lang = currentLang;
+    langBtns.forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.langBtn === currentLang));
+    });
+    try { localStorage.setItem('gss-lang', currentLang); } catch (e) {}
+    document.dispatchEvent(new CustomEvent('gss:lang', { detail: currentLang }));
+  }
+  var savedLang = null;
+  try { savedLang = localStorage.getItem('gss-lang'); } catch (e) {}
+  setLang(savedLang === 'pa' ? 'pa' : 'en');
+  langBtns.forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.langBtn); });
+  });
+
   // ---------------------------------------------------------------- scroll reveal
   var reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
@@ -59,15 +79,22 @@
     var list = document.getElementById('schedEvening');
     var label = document.getElementById('seasonLabel');
     var seasons = {
-      summer: { name: 'Summer · Mar–Oct', rows: JSON.parse(list.dataset.summer) },
-      winter: { name: 'Winter · Nov–Feb', rows: JSON.parse(list.dataset.winter) }
+      summer: { rows: JSON.parse(list.dataset.summer) },
+      winter: { rows: JSON.parse(list.dataset.winter) }
     };
+    var seasonNames = {
+      summer: { en: 'Summer · Mar–Oct', pa: 'ਗਰਮੀ · ਮਾਰਚ–ਅਕਤੂਬਰ' },
+      winter: { en: 'Winter · Nov–Feb', pa: 'ਸਰਦੀ · ਨਵੰਬਰ–ਫਰਵਰੀ' }
+    };
+    var seasonNow = 'summer';
     var renderSeason = function (key) {
+      seasonNow = key;
       var s = seasons[key];
       list.innerHTML = s.rows.map(function (r) {
-        return '<li><span class="t">' + r[0] + '</span><span class="e">' + r[1] + '</span></li>';
+        return '<li><span class="t"><span class="en" lang="en">' + r[0] + '</span><span class="pa" lang="pa">' + r[2] + '</span></span>' +
+          '<span class="e"><span class="en" lang="en">' + r[1] + '</span><span class="pa" lang="pa">' + r[3] + '</span></span></li>';
       }).join('');
-      label.textContent = s.name;
+      label.textContent = seasonNames[key][currentLang] || seasonNames[key].en;
       seg.querySelectorAll('button').forEach(function (b) {
         b.setAttribute('aria-selected', String(b.dataset.season === key));
       });
@@ -75,6 +102,9 @@
     seg.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-season]');
       if (b) renderSeason(b.dataset.season);
+    });
+    document.addEventListener('gss:lang', function () {
+      label.textContent = seasonNames[seasonNow][currentLang] || seasonNames[seasonNow].en;
     });
   }
 
@@ -140,6 +170,11 @@
       return t;
     }
 
+    function captionFor(img) {
+      if (currentLang === 'pa' && img.dataset.captionPa) return img.dataset.captionPa;
+      return img.dataset.caption || img.alt;
+    }
+
     function fullSrc(img) {
       return img.dataset.full || img.currentSrc || img.src;
     }
@@ -159,7 +194,7 @@
       warm(img);
       popImg.src = fullSrc(img);
       popImg.alt = img.alt;
-      popCap.textContent = img.dataset.caption || img.alt;
+      popCap.textContent = captionFor(img);
       pop.hidden = false;
       document.body.classList.add('pop-open');
 
@@ -207,7 +242,7 @@
       setTimeout(function () {
         popImg.src = fullSrc(img);
         popImg.alt = img.alt;
-        popCap.textContent = img.dataset.caption || img.alt;
+        popCap.textContent = captionFor(img);
         layout(img);
         popImg.style.transition = 'opacity .22s ease';
         popImg.style.opacity = '1';
@@ -224,6 +259,9 @@
       if (e.key === 'Escape') close();
       else if (e.key === 'ArrowLeft') step(-1);
       else if (e.key === 'ArrowRight') step(1);
+    });
+    document.addEventListener('gss:lang', function () {
+      if (!pop.hidden && cur >= 0) popCap.textContent = captionFor(items[cur]);
     });
     window.addEventListener('resize', function () {
       if (pop.hidden) return;

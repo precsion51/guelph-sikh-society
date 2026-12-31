@@ -7,6 +7,7 @@ An independent, Apple-inspired redesign concept for the Guelph Sikh Society (Gue
 ## Pages
 Home · Dress Code · Learn about us · Schedule · Media · Downloads (Forms, Posters) · Contact Us · Donate · Life Membership
 
+- English and Punjabi, with an EN / ਪੰਜਾਬੀ switch in the menu; Punjabi shows the English line underneath.
 - Static HTML/CSS/JS, no build step: open `index.html`.
 - Photographs and notices are the Society's own, from guelphsikhsociety.ca.
 - Content is the Society's published wording — confirm details with the Society before relying on them.
