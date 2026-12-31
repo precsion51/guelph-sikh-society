@@ -57,22 +57,6 @@
     b.addEventListener('click', function () { setLang(b.dataset.langBtn); });
   });
 
-  // ---------------------------------------------------------------- scroll reveal
-  var reveals = document.querySelectorAll('.reveal');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) {
-        if (en.isIntersecting) {
-          en.target.classList.add('in');
-          io.unobserve(en.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.06 });
-    reveals.forEach(function (el) { io.observe(el); });
-  } else {
-    reveals.forEach(function (el) { el.classList.add('in'); });
-  }
-
   // ---------------------------------------------------------------- evening schedule (summer / winter)
   var seg = document.querySelector('.seg');
   if (seg) {
@@ -284,14 +268,14 @@
         lines.push(k.charAt(0).toUpperCase() + k.slice(1) + ': ' + v);
       });
       var name = (data.get('name') || '').toString().trim();
-      var subject = subjectPrefix + (name ? ' — ' + name : '');
+      var subject = subjectPrefix + (name ? ': ' + name : '');
       var url = 'mailto:' + to +
         '?subject=' + encodeURIComponent(subject) +
         '&body=' + encodeURIComponent(lines.join('\n'));
       window.location.assign(url);
       var status = f.querySelector('.form-status');
       if (status) {
-        status.textContent = 'Opening your email app — addressed to ' + to +
+        status.textContent = 'Opening your email app, addressed to ' + to +
           '. If nothing opens, email us directly at ' + to + '.';
         status.hidden = false;
       }

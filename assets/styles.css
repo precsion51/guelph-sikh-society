@@ -458,3 +458,81 @@ html[data-lang="pa"] .form legend .en{font-size:max(12px,.82em);font-weight:500}
   .nav.solid .lang button[aria-pressed="true"],
   .nav:not(.solid) .lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
 }
+
+/* ============================================================
+   v7 — take the "AI template" tells out.
+   No all-caps eyebrow labels, no fade-in-on-scroll on every block,
+   no equal card grids, no pill buttons, no drop shadows, no Inter.
+   Serif display type, square corners, hairline rules, index lists.
+   ============================================================ */
+:root{
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Archivo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  --radius:3px;
+}
+body{font-family:var(--sans);font-size:17px;line-height:1.55;letter-spacing:0}
+h1,h2,h3,h4,.display,.pagehead h1,.block-title,.sched-title,.facts dd,.linklist .t,.rows h3{
+  font-family:var(--serif);font-weight:500;letter-spacing:-.012em;
+}
+.display{font-size:clamp(38px,6vw,72px);line-height:1.05;letter-spacing:-.018em;margin:0}
+.pagehead h1{font-size:clamp(42px,6.6vw,84px);letter-spacing:-.02em;line-height:1.02}
+.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(54px,10vw,124px);letter-spacing:-.02em;line-height:.98}
+.lede{letter-spacing:-.01em}
+
+/* Gurmukhi keeps its own faces */
+.pa{font-family:'Noto Sans Gurmukhi',var(--sans)}
+h1 .pa,h2 .pa,h3 .pa,.display .pa,.linklist .pa,.facts dd .pa,.rows h3 .pa,.block-title .pa,.sched-title .pa,.pagehead h1 .pa{
+  font-family:'Noto Serif Gurmukhi','Noto Sans Gurmukhi',serif;
+}
+
+/* byline replaces the uppercase eyebrow */
+.byline{margin:0;font-size:14px;letter-spacing:0;color:rgba(255,255,255,.86)}
+.hero .eyebrow{display:none}
+
+/* square corners, no glow, no pill buttons */
+.btn{border-radius:3px;padding:11px 19px;font-size:15px}
+.btn:active{transform:none}
+.btn-sm{padding:7px 14px;font-size:13px}
+.nav-links .nav-donate a{border-radius:3px;padding:6px 13px}
+.seg{border-radius:3px}
+.seg button{border-radius:2px}
+.lang{border-radius:3px}
+.lang button{border-radius:2px}
+.dl-btn{border-radius:3px}
+.g-item{border-radius:2px}
+.figure img,.figure-wide img,.figure-poster img,.figure-poster-sm img{border-radius:2px}
+.cal-frame{border-radius:3px}
+.form-status{border-left:1px solid #c9d6c5;border-radius:3px}
+.hero-media img{animation:none}
+
+/* index list (replaces the card grid) */
+.linklist{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--ink)}
+.linklist li{border-bottom:1px solid var(--line)}
+.linklist a{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:baseline;padding:20px 0;text-decoration:none;border:0;color:inherit}
+.linklist .t{font-size:26px;line-height:1.2}
+.linklist .d{color:var(--muted);font-size:16px;line-height:1.5}
+.linklist a:hover .t{color:var(--accent)}
+
+/* definition rows (donate methods) */
+.rows{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--ink)}
+.rows > li{display:grid;grid-template-columns:minmax(0,240px) minmax(0,1fr);gap:32px;padding:22px 0;border-bottom:1px solid var(--line)}
+.rows h3{font-size:22px;line-height:1.25;margin:0}
+.rows p{margin:0 0 8px;color:var(--muted);font-size:16px}
+.rows .link{font-size:15px}
+
+/* facts instead of the big-number stat row */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin:56px 0 0;padding:26px 0 0;border-top:1px solid var(--line)}
+.facts dt{font-size:14px;color:var(--muted);letter-spacing:0}
+.facts dd{margin:6px 0 0;font-size:26px;line-height:1.15}
+
+@media (max-width:720px){
+  .linklist a,.rows > li{grid-template-columns:1fr;gap:4px}
+  .rows > li{gap:6px}
+}
+@media (max-width:760px){
+  .facts{grid-template-columns:1fr 1fr;gap:22px}
+}
+
+/* body copy blocks (donate page) */
+.copy{font-size:19px;line-height:1.55;color:var(--muted);max-width:760px;margin:0 0 16px}
+.rows .card-note{font-size:14px;color:var(--muted);margin:0}
