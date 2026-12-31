@@ -4,9 +4,12 @@ An independent, Apple-inspired redesign concept for the Guelph Sikh Society (Gue
 
 **Live:** https://precsion51.github.io/guelph-sikh-society/
 
-- One scrolling page: Visit, Programs, Gallery, Giving, Contact.
-- Photographs are the Society's own, from guelphsikhsociety.ca.
-- Content is from the Society's published pages — confirm details with the Society before relying on them.
+## Pages
+Home · Dress Code · Learn about us · Schedule · Media · Downloads (Forms, Posters) · Contact Us · Donate · Life Membership
+
+- Static HTML/CSS/JS, no build step: open `index.html`.
+- Photographs and notices are the Society's own, from guelphsikhsociety.ca.
+- Content is the Society's published wording — confirm details with the Society before relying on them.
 - Not the official website.
 
-Static HTML/CSS/JS, no build step: open `index.html`.
+Published from the `gh-pages` branch (GitHub Pages); `main` mirrors it.
