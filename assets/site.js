@@ -102,11 +102,14 @@
         });
         img.addEventListener('click', function () { open(i); });
       }
+      var hoverTarget = img.closest('button') || img;
+      hoverTarget.addEventListener('pointerenter', function () { warm(img); });
+      hoverTarget.addEventListener('focus', function () { warm(img); });
     });
 
     function sizeFor(img) {
-      var nw = img.naturalWidth || img.width || 1200;
-      var nh = img.naturalHeight || img.height || 800;
+      var nw = Number(img.dataset.w) || img.naturalWidth || img.width || 1200;
+      var nh = Number(img.dataset.h) || img.naturalHeight || img.height || 800;
       var maxW = Math.min(window.innerWidth - 32, 1240);
       var maxH = window.innerHeight - 150;
       var s = Math.min(maxW / nw, maxH / nh);
@@ -137,10 +140,24 @@
       return t;
     }
 
+    function fullSrc(img) {
+      return img.dataset.full || img.currentSrc || img.src;
+    }
+
+    // warm the full-size photo on hover/focus so the pop-out is instant
+    function warm(img) {
+      if (img.dataset.full && !img.dataset.warm) {
+        img.dataset.warm = '1';
+        var pre = new Image();
+        pre.src = img.dataset.full;
+      }
+    }
+
     function open(idx) {
       cur = idx;
       var img = items[idx];
-      popImg.src = img.currentSrc || img.src;
+      warm(img);
+      popImg.src = fullSrc(img);
       popImg.alt = img.alt;
       popCap.textContent = img.dataset.caption || img.alt;
       pop.hidden = false;
@@ -188,7 +205,7 @@
       popImg.style.transition = 'opacity .16s ease';
       popImg.style.opacity = '0';
       setTimeout(function () {
-        popImg.src = img.currentSrc || img.src;
+        popImg.src = fullSrc(img);
         popImg.alt = img.alt;
         popCap.textContent = img.dataset.caption || img.alt;
         layout(img);

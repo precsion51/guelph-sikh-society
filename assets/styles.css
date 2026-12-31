@@ -61,7 +61,7 @@ button{font:inherit}
 /* ---------- nav ---------- */
 .nav{
   position:fixed;inset:0 0 auto;z-index:50;height:52px;color:#fff;
-  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s;
+  transition:background .4s var(--ease),color .4s var(--ease),border-color .4s var(--ease);
   border-bottom:1px solid transparent;
 }
 .nav-inner{height:100%;width:min(1120px,100% - 40px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -75,8 +75,7 @@ button{font:inherit}
 .nav:not(.solid) .nav-cta .btn{background:#fff;color:#1d1d1f}
 .nav:not(.solid) .nav-cta .btn:hover{background:#eeeef0}
 .nav.solid{
-  background:rgba(255,255,255,.72);color:var(--ink);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  background:rgba(255,255,255,.95);color:var(--ink);
   border-bottom-color:rgba(0,0,0,.08);
 }
 .nav-toggle{display:none;width:40px;height:40px;border:0;background:none;color:inherit;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
@@ -175,7 +174,7 @@ button{font:inherit}
 .g-tall{grid-row:span 2}
 
 /* lightbox */
-.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.95);display:grid;place-items:center;padding:70px 76px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.lightbox{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.95);display:grid;place-items:center;padding:70px 76px}
 .lightbox[hidden]{display:none}
 .lightbox figure{margin:0;text-align:center;max-width:100%}
 .lightbox img{max-width:min(1100px,100%);max-height:76vh;border-radius:12px;display:block;margin:0 auto}
@@ -236,7 +235,7 @@ button{font:inherit}
   .nav-toggle{display:flex}
   .nav-links{
     position:fixed;left:0;right:0;top:52px;display:none;flex-direction:column;align-items:stretch;gap:0;
-    background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+    background:#fff;
     color:var(--ink);font-size:22px;letter-spacing:-.02em;
     padding:6px 24px 26px;border-bottom:1px solid rgba(0,0,0,.08);
     max-height:calc(100svh - 52px);overflow:auto;
@@ -271,7 +270,7 @@ button{font:inherit}
 .has-sub{position:relative}
 .sub-menu{
   position:absolute;top:calc(100% + 6px);left:-10px;min-width:148px;list-style:none;margin:0;padding:8px;z-index:60;
-  background:rgba(255,255,255,.94);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  background:#fff;
   border:1px solid rgba(0,0,0,.08);border-radius:14px;box-shadow:0 26px 50px -26px rgba(0,0,0,.4);
   display:none;
 }
@@ -356,7 +355,7 @@ button{font:inherit}
 .zoom{cursor:zoom-in}
 .pop{position:fixed;inset:0;z-index:120}
 .pop[hidden]{display:none}
-.pop-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.9);opacity:0;transition:opacity .45s var(--ease);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.pop-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.93);opacity:0;transition:opacity .45s var(--ease)}
 .pop.in .pop-backdrop{opacity:1}
 .pop-figure{position:absolute;inset:0;margin:0;pointer-events:none}
 #popImg{position:fixed;display:block;border-radius:12px;object-fit:cover;pointer-events:auto;cursor:zoom-out;background:#111;box-shadow:0 40px 120px -30px rgba(0,0,0,.85);will-change:transform}
@@ -379,7 +378,7 @@ body.pop-open{overflow:hidden}
   .nav-toggle{display:flex}
   .nav-links{
     position:fixed;left:0;right:0;top:52px;display:none;flex-direction:column;align-items:stretch;gap:0;
-    background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+    background:#fff;
     color:var(--ink);font-size:20px;letter-spacing:-.02em;
     padding:6px 24px 26px;border-bottom:1px solid rgba(0,0,0,.08);
     max-height:calc(100svh - 52px);overflow:auto;

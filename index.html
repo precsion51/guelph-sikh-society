@@ -12,7 +12,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="stylesheet" href="assets/styles.css?v=4">
+<link rel="stylesheet" href="assets/styles.css?v=5">
+<link rel="preload" as="image" href="assets/photos/hero-darbar-1600.jpg" imagesrcset="assets/photos/hero-darbar-1200.jpg 1200w, assets/photos/hero-darbar-1600.jpg 1600w, assets/photos/hero-darbar.jpg 2400w" imagesizes="100vw" fetchpriority="high">
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
@@ -26,7 +27,7 @@
 <main id="main">
 <header class="hero" id="top">
   <div class="hero-media">
-    <img src="assets/photos/hero-darbar.jpg" alt="The darbar hall at Guelph Gurdwara, dressed with a floral arch and white drapes" fetchpriority="high">
+    <img src="assets/photos/hero-darbar-1600.jpg" srcset="assets/photos/hero-darbar-1200.jpg 1200w, assets/photos/hero-darbar-1600.jpg 1600w, assets/photos/hero-darbar.jpg 2400w" sizes="100vw" alt="The darbar hall at Guelph Gurdwara, dressed with a floral arch and white drapes" fetchpriority="high" decoding="async">
   </div>
   <div class="hero-content">
     <p class="eyebrow">Guelph Sikh Society · 410 Clair Road East</p>
@@ -51,7 +52,7 @@
         <p><a class="link" href="about.html">Learn about us →</a></p>
       </div>
       <figure class="figure reveal">
-        <img class="zoom" data-zoom data-caption="The Gurdwara at 410 Clair Road East under construction, 2018" src="assets/photos/building-2018.jpg" alt="The Gurdwara at 410 Clair Road East under construction in 2018" loading="lazy">
+        <img class="zoom" data-zoom data-caption="The Gurdwara at 410 Clair Road East under construction, 2018" src="assets/photos/building-2018.jpg" alt="The Gurdwara at 410 Clair Road East under construction in 2018" loading="lazy" decoding="async">
         <figcaption>The Gurdwara at 410 Clair Road East, under construction in 2018. Photo: Guelph Sikh Society.</figcaption>
       </figure>
     </div>
@@ -155,7 +156,7 @@
     </div>
     <div class="footer-meta">
       <p>Independent redesign concept. Content from guelphsikhsociety.ca — confirm details with the Society before relying on them.</p>
-      <p class="stamp">v4 · 1 Jan 2027</p>
+      <p class="stamp">v5 · 1 Jan 2027</p>
     </div>
   </div>
 </footer>
@@ -171,6 +172,6 @@
   </figure>
 </div>
 
-<script src="assets/site.js?v=4"></script>
+<script src="assets/site.js?v=5"></script>
 </body>
 </html>
